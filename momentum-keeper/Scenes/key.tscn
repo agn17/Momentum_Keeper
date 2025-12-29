@@ -1,0 +1,19 @@
+[gd_scene load_steps=4 format=3 uid="uid://wvvlqme7givb"]
+
+[ext_resource type="Script" uid="uid://c0hnymgstawlq" path="res://Scripts/key.gd" id="1_udxw8"]
+[ext_resource type="Texture2D" uid="uid://dymrngfocsxiv" path="res://Assets/tiny_consumables - Copy.png" id="1_ut0wq"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_udxw8"]
+radius = 6.0
+
+[node name="Key" type="Area2D"]
+collision_mask = 2
+script = ExtResource("1_udxw8")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_udxw8")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("1_ut0wq")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
